@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Project data (regenerated at runtime)
+chroma-data/
+processed_ledger_*.txt
+
+# Development archive
+archive/
