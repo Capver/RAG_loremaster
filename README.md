@@ -207,6 +207,7 @@ Conducted a manual accuracy test: 21 questions against the Red Dead Redemption w
 ## Known Limitations
 
 - **Multi-entity questions**: Questions like _"Who are characters A, B, and C and what are their roles?"_ often produce incomplete answers because retrieval concentrates on one entity's pages, starving the others of context.
+- The above could be improved by setting up a system that separates multi-entity questions into several queries, thus focusing retrieval and leading to better results.
 - **Parent-child retrieval tradeoffs**: The parent-child split optimizes for contextual richness, but a single parent passage can contain information irrelevant to the matched child chunk. This occasionally introduces noise into the LLM's context window.
 - **Static embeddings**: The knowledge base reflects the wiki content at crawl time. There is no automatic re-crawl or incremental update mechanism yet.
 
@@ -216,7 +217,3 @@ Conducted a manual accuracy test: 21 questions against the Red Dead Redemption w
 - **Wiki HTML is messy.**: MediaWiki pages contain nested tables, citation brackets, invisible formatting, and navigational boilerplate. Getting clean text required multiple regex passes and section-level filtering (not just a call to `html2text`).
 - **Resumability is not optional for data pipelines.**: The Legend of Zelda wiki has 18,000+ pages. Without the ledger system, any network failure would mean starting over from scratch.
 - **Separate collections per inference mode.**: Ollama's `bge-large` and Gemini's `gemini-embedding-001` produce vectors with different dimensionalities, so mixing them in one collection corrupts search results. And even if two models share the same dimensionality, their vector spaces are not aligned (the same coordinates mean different things to different models), so queries would return nonsensical matches.
-
-## License
-
-[MIT](LICENSE)
