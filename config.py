@@ -1,6 +1,5 @@
 """Application-wide configuration: wiki data sources and chunking parameters."""
 
-import os
 from dotenv import load_dotenv
 
 load_dotenv()
