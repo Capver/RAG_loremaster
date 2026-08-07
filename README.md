@@ -1,6 +1,6 @@
 # 🧝 Loremaster
 
-A Retrieval-Augmented Generation (RAG) chatbot that crawls MediaWiki-based game and fiction wikis, ingests their content into a vector database, and answers lore questions with cited sources.
+A Retrieval Augmented Generation (RAG) chatbot that crawls MediaWiki-based game and fiction wikis, ingests their content into a vector database, and answers lore questions with cited sources.
 
 Built from scratch (without LangChain or similar orchestration frameworks) as a personal project to learn RAG architecture, vector databases, and LLM integration by implementing every pipeline stage directly. The goal was to understand what actually happens under the hood, not to just use a library call.
 
@@ -208,12 +208,13 @@ Conducted a manual accuracy test: 21 questions against the Red Dead Redemption w
 
 - **Multi-entity questions**: Questions like _"Who are characters A, B, and C and what are their roles?"_ often produce incomplete answers because retrieval concentrates on one entity's pages, starving the others of context.
 - The above could be improved by setting up a system that separates multi-entity questions into several queries, thus focusing retrieval and leading to better results.
+- **Size and amount of parent-child chunks**: Although the current size and amount of chunks seem to work well, the exact numbers that give the most accurate and consistent output has not been thoroughly tested.
 - **Parent-child retrieval tradeoffs**: The parent-child split optimizes for contextual richness, but a single parent passage can contain information irrelevant to the matched child chunk. This occasionally introduces noise into the LLM's context window.
 - **Static embeddings**: The knowledge base reflects the wiki content at crawl time. There is no automatic re-crawl or incremental update mechanism yet.
 
 ## Lessons Learned
 
-- **Chunk size matters more than model choice.**: Early iterations used flat 500-char chunks for both embedding and retrieval. Answers were fragmented and lacked context. The parent-child split was the single biggest precision and recall improvement.
-- **Wiki HTML is messy.**: MediaWiki pages contain nested tables, citation brackets, invisible formatting, and navigational boilerplate. Getting clean text required multiple regex passes and section-level filtering (not just a call to `html2text`).
-- **Resumability is not optional for data pipelines.**: The Legend of Zelda wiki has 18,000+ pages. Without the ledger system, any network failure would mean starting over from scratch.
-- **Separate collections per inference mode.**: Ollama's `bge-large` and Gemini's `gemini-embedding-001` produce vectors with different dimensionalities, so mixing them in one collection corrupts search results. And even if two models share the same dimensionality, their vector spaces are not aligned (the same coordinates mean different things to different models), so queries would return nonsensical matches.
+- **Chunk size matters more than model choice**: Early iterations used flat 500-char chunks for both embedding and retrieval. Answers were fragmented and lacked context. The parent-child split was the single biggest precision and recall improvement.
+- **Wiki HTML is messy**: MediaWiki pages contain nested tables, citation brackets, invisible formatting, and navigational boilerplate. Getting clean text required multiple regex passes and section-level filtering (not just a call to `html2text`).
+- **Resumability is not optional for data pipelines**: The Legend of Zelda wiki has 18,000+ pages. Without the ledger system, any network failure would mean starting over from scratch.
+- **Separate collections per inference mode**: Ollama's `bge-large` and Gemini's `gemini-embedding-001` produce vectors with different dimensionalities, so mixing them in one collection corrupts search results. And even if two models share the same dimensionality, their vector spaces are not aligned (the same coordinates mean different things to different models), so queries would return nonsensical matches.
