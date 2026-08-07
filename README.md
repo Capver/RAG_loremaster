@@ -208,7 +208,7 @@ Conducted a manual accuracy test: 21 questions against the Red Dead Redemption w
 
 - **Multi-entity questions**: Questions like _"Who are characters A, B, and C and what are their roles?"_ often produce incomplete answers because retrieval concentrates on one entity's pages, starving the others of context.
 - The above could be improved by setting up a system that separates multi-entity questions into several queries, thus focusing retrieval and leading to better results.
-- **Size and amount of parent-child chunks**: Although the current size and amount of chunks seem to work well, the exact numbers that give the most accurate and consistent output has not been thoroughly tested.
+- **Size and amount of parent-child chunks**: Although the current size and amount of chunks seem to work well, the exact numbers that give the most accurate and consistent output has not been thoroughly tested. The chunking cutoffs could be improved as well.
 - **Parent-child retrieval tradeoffs**: The parent-child split optimizes for contextual richness, but a single parent passage can contain information irrelevant to the matched child chunk. This occasionally introduces noise into the LLM's context window.
 - **Static embeddings**: The knowledge base reflects the wiki content at crawl time. There is no automatic re-crawl or incremental update mechanism yet.
 
